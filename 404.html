@@ -1,0 +1,23 @@
+---
+layout: default
+title: Page not found
+permalink: /404.html
+---
+<h1>Page not found</h1>
+<p><a href="{{ '/' | relative_url }}">Return to SiteSync Tracker</a></p>
+<script>
+  const prefix = "/Beta-Site-Sync";
+  const path = window.location.pathname;
+  const oldPaths = new Set([
+    prefix,
+    prefix + "/",
+    prefix + "/CHANGELOG.html",
+    prefix + "/docs/Trackr.html",
+    prefix + "/docs/RELEASE_REVIEW.html",
+    prefix + "/LICENSE"
+  ]);
+  if (window.location.hostname === "beta-tech-sync.cloud" && oldPaths.has(path)) {
+    const destination = path.slice(prefix.length) || "/";
+    window.location.replace(destination + window.location.search + window.location.hash);
+  }
+</script>
