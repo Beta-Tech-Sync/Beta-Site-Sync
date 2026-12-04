@@ -12,7 +12,7 @@
 		<Nullable>enable</Nullable>
 
 		<!-- Keep unrelated nested sample projects out of this app's default SDK globs. -->
-		<DefaultItemExcludes>$(DefaultItemExcludes);App1\**;MauiApp1\**;SiteSync\**;Web\**;Web.Tests\**</DefaultItemExcludes>
+		<DefaultItemExcludes>$(DefaultItemExcludes);App1\**;MauiApp1\**;SiteSync\**;Web\**;Web.Tests\**;JLR-Service-Help-Tool\**</DefaultItemExcludes>
 
 		<!-- Display name -->
 		<ApplicationTitle>SiteSync Tracker</ApplicationTitle>
