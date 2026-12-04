@@ -1,6 +1,8 @@
-﻿namespace SiteSyncTracker;
+﻿using System.Net.Mime;
 
-public partial class App : Application
+namespace SiteSyncTracker;
+
+public partial class App : MediaTypeNames.Application
 {
     public App()
     {
@@ -11,4 +13,8 @@ public partial class App : Application
     {
         return new Window(new AppShell());
     }
+}
+
+public class AppImpl : App
+{
 }
