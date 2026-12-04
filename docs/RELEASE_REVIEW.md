@@ -2,8 +2,8 @@
 
 ## Scope
 
-The second SiteSync release is in Beta-Tech-Sync/Beta-Site-Sync. The other
-organisation repositories were also inspected:
+The second SiteSync release is in [Programme-Tones-Beta/Beta-Site-Sync](https://github.com/Programme-Tones-Beta/Beta-Site-Sync).
+The following repositories were also inspected:
 
 | Repository | Observed state |
 | --- | --- |
