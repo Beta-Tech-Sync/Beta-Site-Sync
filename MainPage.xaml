@@ -7,19 +7,19 @@
 
     <Grid RowDefinitions="Auto,*,Auto" BackgroundColor="#F7F7F7">
         <!-- App Header (Native App Bar replacement for mock status bar) -->
-        <Grid Grid.Row="0" Padding="18,14,18,12" ColumnDefinitions="*,Auto" BackgroundColor="White">
-            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+        <Grid Grid.Row="0" Padding="18,6,18,6" ColumnDefinitions="*,Auto" BackgroundColor="White">
+            <VerticalStackLayout Spacing="1" VerticalOptions="Center">
                 <Label Text="SiteSync Tracker"
-                       FontSize="22"
+                       FontSize="18"
                        FontAttributes="Bold"
                        TextColor="#1F1F1F"
                        SemanticProperties.HeadingLevel="Level1" />
                 <Label Text="Main Laydown Yard • Active Project"
-                       FontSize="13"
+                       FontSize="12"
                        TextColor="#666666" />
             </VerticalStackLayout>
             <Border Grid.Column="1"
-                    Padding="12,6"
+                    Padding="8,3"
                     StrokeThickness="0"
                     BackgroundColor="#E8F5E9"
                     StrokeShape="RoundRectangle 16"
@@ -157,6 +157,35 @@
                         SemanticProperties.Description="Search inventory"
                         SemanticProperties.Hint="Opens the inventory search and manifest lookup" />
 
+                <Border Padding="16,14"
+                        StrokeThickness="1"
+                        Stroke="#DDDDDD"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="White">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Work travel plan"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#1F1F1F"
+                               SemanticProperties.HeadingLevel="Level2" />
+                        <Label Text="Point A (start)" TextColor="#424242" />
+                        <Entry x:Name="TravelStart"
+                               Placeholder="Enter a place or address"
+                               SemanticProperties.Description="Point A, starting location"
+                               ReturnType="Next" />
+                        <Label Text="Point B (destination)" TextColor="#424242" />
+                        <Entry x:Name="TravelDestination"
+                               Placeholder="Enter a place or address"
+                               SemanticProperties.Description="Point B, destination"
+                               ReturnType="Done" />
+                        <Button Text="Open in Google Maps"
+                                MinimumHeightRequest="48"
+                                BackgroundColor="#1565C0"
+                                TextColor="White"
+                                Clicked="OnOpenTravelDirectionsClicked" />
+                    </VerticalStackLayout>
+                </Border>
+
                 <!-- Recent Activity Section -->
                 <Label Text="Example Recent Activity"
                        FontSize="24"
@@ -195,49 +224,49 @@
 
         <!-- Interactive Bottom Navigation Bar -->
         <Grid Grid.Row="2"
-              Padding="10,10,10,14"
+              Padding="10,1,10,3"
               ColumnDefinitions="*,*,*,*"
               BackgroundColor="White">
             <!-- Separator Line -->
-            <BoxView VerticalOptions="Start" HeightRequest="1" Grid.ColumnSpan="4" Color="#E5E5E5" Margin="0,-10,0,0" />
+            <BoxView VerticalOptions="Start" HeightRequest="1" Grid.ColumnSpan="4" Color="#E5E5E5" Margin="0,-1,0,0" />
 
             <!-- Tab 1: Dashboard (Active) -->
-            <VerticalStackLayout Grid.Column="0" Spacing="4" HorizontalOptions="Center" Padding="8,6"
+            <VerticalStackLayout Grid.Column="0" Spacing="2" Padding="2,4" MinimumHeightRequest="48"
                                  SemanticProperties.Description="Dashboard Tab. Selected.">
                 <VerticalStackLayout.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnDashboardNavClicked" />
                 </VerticalStackLayout.GestureRecognizers>
-                <Ellipse Fill="#D61B7A" WidthRequest="10" HeightRequest="10" HorizontalOptions="Center" />
+                <Ellipse Fill="#D61B7A" WidthRequest="6" HeightRequest="6" HorizontalOptions="Center" />
                 <Label Text="Dashboard" FontSize="13" FontAttributes="Bold" TextColor="#D61B7A" HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
 
             <!-- Tab 2: Goods In -->
-            <VerticalStackLayout Grid.Column="1" Spacing="4" HorizontalOptions="Center" Padding="8,6"
+            <VerticalStackLayout Grid.Column="1" Spacing="2" Padding="2,4" MinimumHeightRequest="48"
                                  SemanticProperties.Description="Goods In Tab. Tap to navigate to Receive Delivery.">
                 <VerticalStackLayout.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnGoodsInClicked" />
                 </VerticalStackLayout.GestureRecognizers>
-                <Ellipse Fill="#757575" WidthRequest="10" HeightRequest="10" HorizontalOptions="Center" />
+                <Ellipse Fill="#757575" WidthRequest="6" HeightRequest="6" HorizontalOptions="Center" />
                 <Label Text="Goods In" FontSize="13" TextColor="#424242" HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
 
             <!-- Tab 3: Goods Out -->
-            <VerticalStackLayout Grid.Column="2" Spacing="4" HorizontalOptions="Center" Padding="8,6"
+            <VerticalStackLayout Grid.Column="2" Spacing="2" Padding="2,4" MinimumHeightRequest="48"
                                  SemanticProperties.Description="Goods Out Tab. Tap to navigate to Issue Materials.">
                 <VerticalStackLayout.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnGoodsOutClicked" />
                 </VerticalStackLayout.GestureRecognizers>
-                <Ellipse Fill="#757575" WidthRequest="10" HeightRequest="10" HorizontalOptions="Center" />
+                <Ellipse Fill="#757575" WidthRequest="6" HeightRequest="6" HorizontalOptions="Center" />
                 <Label Text="Goods Out" FontSize="13" TextColor="#424242" HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
 
             <!-- Tab 4: Inventory -->
-            <VerticalStackLayout Grid.Column="3" Spacing="4" HorizontalOptions="Center" Padding="8,6"
+            <VerticalStackLayout Grid.Column="3" Spacing="2" Padding="2,4" MinimumHeightRequest="48"
                                  SemanticProperties.Description="Inventory Tab. Tap to navigate to Inventory search.">
                 <VerticalStackLayout.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnInventoryClicked" />
                 </VerticalStackLayout.GestureRecognizers>
-                <Ellipse Fill="#757575" WidthRequest="10" HeightRequest="10" HorizontalOptions="Center" />
+                <Ellipse Fill="#757575" WidthRequest="6" HeightRequest="6" HorizontalOptions="Center" />
                 <Label Text="Inventory" FontSize="13" TextColor="#424242" HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
         </Grid>
