@@ -1,8 +1,6 @@
-﻿using System.Net.Mime;
+﻿namespace SiteSyncTracker;
 
-namespace SiteSyncTracker;
-
-public partial class App : MediaTypeNames.Application
+public partial class App : Microsoft.Maui.Controls.Application
 {
     public App()
     {
