@@ -58,7 +58,7 @@ For the separate Kotlin sample, import the root Gradle project in Android Studio
 or run ./gradlew assembleDebug testDebugUnitTest. Commit the Gradle wrapper JAR
 alongside its properties and scripts so clean checkouts can build.
 
-## Release 2.0
+## Release 2.0.5
 
 See [CHANGELOG.md](CHANGELOG.md) for changes and
 [docs/RELEASE_REVIEW.md](docs/RELEASE_REVIEW.md) for validation and limitations.
