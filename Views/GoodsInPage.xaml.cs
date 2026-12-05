@@ -1,4 +1,6 @@
+using System.Globalization;
 using SiteSyncTracker.Models;
+using SiteSyncTracker.Resources.Strings;
 using SiteSyncTracker.Services;
 
 namespace SiteSyncTracker.Views;
@@ -61,7 +63,10 @@ public partial class GoodsInPage : ContentPage
             || string.IsNullOrWhiteSpace(DescriptionEntry.Text) || LocationPicker.SelectedItem is not Location location
             || StatusPicker.SelectedItem is not Status status)
         {
-            await DisplayAlertAsync("Validation", "Enter valid manifest, description, quantities, location, and status values.", "OK");
+            await DisplayAlertAsync(
+                TranslateExtension.Get("Validation"),
+                TranslateExtension.Get("ReceiveValidationMessage"),
+                "OK");
             return;
         }
 
@@ -81,12 +86,18 @@ public partial class GoodsInPage : ContentPage
             });
 
             ManifestEntry.Text = DescriptionEntry.Text = ExpectedEntry.Text = ReceivedEntry.Text = NotifyEntry.Text = string.Empty;
-            await DisplayAlertAsync("Saved", "The delivery was added to inventory.", "OK");
+            await DisplayAlertAsync(
+                TranslateExtension.Get("Saved"),
+                TranslateExtension.Get("DeliveryAddedMessage"),
+                "OK");
             await NavigateToAsync(nameof(InventoryPage));
         }
         catch (Exception ex)
         {
-            await DisplayAlertAsync("Error", $"Could not save inventory item: {ex.Message}", "OK");
+            await DisplayAlertAsync(
+                TranslateExtension.Get("Error"),
+                string.Format(CultureInfo.CurrentUICulture, TranslateExtension.Get("CouldNotSaveInventoryItem"), ex.Message),
+                "OK");
         }
     }
 }

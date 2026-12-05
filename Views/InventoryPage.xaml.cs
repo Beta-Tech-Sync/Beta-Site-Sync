@@ -1,4 +1,5 @@
 using SiteSyncTracker.Services;
+using SiteSyncTracker.Resources.Strings;
 
 namespace SiteSyncTracker.Views;
 
@@ -54,7 +55,7 @@ public partial class InventoryPage : ContentPage
         }
         catch (Exception exception)
         {
-            await DisplayAlertAsync("Inventory", exception.Message, "OK");
+            await DisplayAlertAsync(TranslateExtension.Get("InventoryError"), exception.Message, "OK");
         }
         finally
         {

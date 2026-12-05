@@ -1,6 +1,7 @@
 #if ANDROID
 using ZXing.Net.Maui;
 using ZXing.Net.Maui.Controls;
+using SiteSyncTracker.Resources.Strings;
 
 namespace SiteSyncTracker.Views;
 
@@ -11,7 +12,7 @@ public sealed class BarcodeScanPage:ContentPage
     public Task<string> Result=>_result.Task;
     public BarcodeScanPage()
     {
-        Title="Scan QR / barcode";
+        Title=TranslateExtension.Get("ScanQrBarcode");
         _camera=new CameraBarcodeReaderView {Options=new BarcodeReaderOptions {Formats=BarcodeFormats.All,AutoRotate=true,Multiple=false}};
         _camera.BarcodesDetected+=async (_,args)=>
         {
@@ -26,7 +27,7 @@ public sealed class BarcodeScanPage:ContentPage
     protected override void OnDisappearing()
     {
         _camera.IsDetecting=false;_camera.Handler?.DisconnectHandler();
-        _result.TrySetException(new OperationCanceledException("Scanning cancelled."));
+        _result.TrySetException(new OperationCanceledException(TranslateExtension.Get("ScanCancelled")));
         base.OnDisappearing();
     }
 }

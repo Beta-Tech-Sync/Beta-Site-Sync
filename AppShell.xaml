@@ -5,9 +5,10 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:SiteSyncTracker"
     xmlns:views="clr-namespace:SiteSyncTracker.Views"
-    Title="SiteSync Tracker">
-    <ShellContent Title="Dashboard" ContentTemplate="{DataTemplate local:MainPage}" Route="MainPage" />
-    <ShellContent Title="Goods In" ContentTemplate="{DataTemplate views:GoodsInPage}" Route="GoodsInPage" />
-    <ShellContent Title="Goods Out" ContentTemplate="{DataTemplate views:GoodsOutPage}" Route="GoodsOutPage" />
-    <ShellContent Title="Inventory" ContentTemplate="{DataTemplate views:InventoryPage}" Route="InventoryPage" />
+    xmlns:strings="clr-namespace:SiteSyncTracker.Resources.Strings"
+    Title="{strings:Translate Key=AppTitle}">
+    <ShellContent Title="{strings:Translate Key=Dashboard}" ContentTemplate="{DataTemplate local:MainPage}" Route="MainPage" />
+    <ShellContent Title="{strings:Translate Key=GoodsIn}" ContentTemplate="{DataTemplate views:GoodsInPage}" Route="GoodsInPage" />
+    <ShellContent Title="{strings:Translate Key=GoodsOut}" ContentTemplate="{DataTemplate views:GoodsOutPage}" Route="GoodsOutPage" />
+    <ShellContent Title="{strings:Translate Key=Inventory}" ContentTemplate="{DataTemplate views:InventoryPage}" Route="InventoryPage" />
 </Shell>

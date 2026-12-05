@@ -2,12 +2,18 @@
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:SiteSyncTracker"
+             xmlns:strings="clr-namespace:SiteSyncTracker.Resources.Strings"
+             xmlns:resources="clr-namespace:SiteSyncTracker.Resources"
              x:Class="SiteSyncTracker.App">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+                <ResourceDictionary>
+                    <resources:InventoryStatusConverter x:Key="InventoryStatusConverter" />
+                    <resources:InventoryLocationConverter x:Key="InventoryLocationConverter" />
+                </ResourceDictionary>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:SiteSyncTracker.Resources.Strings"
              x:Class="SiteSyncTracker.Views.InventoryPage"
-             Title="Inventory"
+             Title="{strings:Translate Key=Inventory}"
              BackgroundColor="#F7F7F7">
 
     <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" BackgroundColor="#F7F7F7">
         <!-- Header with Back & Action -->
         <Grid Grid.Row="0" Padding="14,10,16,10" ColumnDefinitions="Auto,*,Auto" BackgroundColor="White">
-            <Button Text="← Back"
+            <Button Text="{strings:Translate Key=Back}"
                     Clicked="OnBackClicked"
                     BackgroundColor="Transparent"
                     TextColor="#1565C0"
@@ -16,16 +17,16 @@
                     FontSize="16"
                     BorderWidth="0"
                     Padding="4,0"
-                    SemanticProperties.Description="Back to Dashboard" />
+                    SemanticProperties.Description="{strings:Translate Key=BackToDashboard}" />
             <Label Grid.Column="1"
-                   Text="Site Inventory"
+                   Text="{strings:Translate Key=SiteInventory}"
                    FontSize="18"
                    FontAttributes="Bold"
                    TextColor="#1F1F1F"
                    VerticalOptions="Center"
                    Margin="8,0,0,0" />
             <Button Grid.Column="2"
-                    Text="+ Receive"
+                    Text="{strings:Translate Key=ReceiveNewDelivery}"
                     Clicked="OnReceiveNewDeliveryClicked"
                     BackgroundColor="#1F8C48"
                     TextColor="White"
@@ -34,18 +35,18 @@
                     CornerRadius="8"
                     HeightRequest="36"
                     Padding="10,0"
-                    SemanticProperties.Description="Receive new delivery" />
+                    SemanticProperties.Description="{strings:Translate Key=ReceiveNewDeliveryAccessibility}" />
         </Grid>
         <BoxView Grid.Row="0" VerticalOptions="End" HeightRequest="1" Color="#E0E0E0" />
 
         <!-- Search Bar -->
         <Grid Grid.Row="1" Padding="16,12,16,6">
             <SearchBar x:Name="SearchEntry"
-                       Placeholder="Search manifest or description..."
+                       Placeholder="{strings:Translate Key=SearchManifestOrDescription}"
                        TextChanged="OnSearchTextChanged"
                        HeightRequest="48"
                        BackgroundColor="White"
-                       SemanticProperties.Hint="Type to filter inventory by manifest number or description" />
+                       SemanticProperties.Hint="{strings:Translate Key=FilterInventoryHint}" />
         </Grid>
 
         <!-- Loading Activity Indicator -->
@@ -60,7 +61,7 @@
         <!-- Inventory List -->
         <CollectionView x:Name="InventoryList"
                         Grid.Row="3"
-                        EmptyView="No inventory items found."
+                        EmptyView="{strings:Translate Key=NoInventoryItems}"
                         Margin="16,4,16,8">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
@@ -84,16 +85,16 @@
                                    TextColor="#424242"
                                    LineBreakMode="WordWrap" />
                             <HorizontalStackLayout Grid.Row="2" Spacing="16" Margin="0,4,0,0">
-                                <Label Text="{Binding QuantityReceived, StringFormat='Received: {0}'}"
+                                <Label Text="{Binding QuantityReceived, StringFormat={strings:Translate Key=ReceivedFormat}}"
                                        FontSize="13"
                                        FontAttributes="Bold"
                                        TextColor="#2E7D32" />
-                                <Label Text="{Binding QuantityExpected, StringFormat='Expected: {0}'}"
+                                <Label Text="{Binding QuantityExpected, StringFormat={strings:Translate Key=ExpectedFormat}}"
                                        FontSize="13"
                                        TextColor="#666666" />
                             </HorizontalStackLayout>
                             <Label Grid.Row="3"
-                                   Text="{Binding DateUpdated, StringFormat='Updated: {0:g}'}"
+                                   Text="{Binding DateUpdated, StringFormat={strings:Translate Key=UpdatedFormat}}"
                                    FontSize="12"
                                    TextColor="#888888" />
 
@@ -106,12 +107,12 @@
                                         BackgroundColor="#E3F2FD"
                                         StrokeThickness="0"
                                         StrokeShape="RoundRectangle 6">
-                                    <Label Text="{Binding CurrentStatus.StatusName}"
+                                    <Label Text="{Binding CurrentStatus.StatusName, Converter={StaticResource InventoryStatusConverter}}"
                                            FontAttributes="Bold"
                                            FontSize="13"
                                            TextColor="#1565C0" />
                                 </Border>
-                                <Label Text="{Binding CurrentLocation.ZoneName}"
+                                <Label Text="{Binding CurrentLocation.ZoneName, Converter={StaticResource InventoryLocationConverter}}"
                                        FontSize="13"
                                        TextColor="#666666"
                                        HorizontalTextAlignment="End" />
@@ -130,39 +131,39 @@
             <BoxView VerticalOptions="Start" HeightRequest="1" Grid.ColumnSpan="4" Color="#E5E5E5" Margin="0,-10,0,0" />
 
             <VerticalStackLayout Grid.Column="0" Spacing="4" HorizontalOptions="Center" Padding="8,6"
-                                 SemanticProperties.Description="Dashboard Tab. Tap to navigate to Dashboard.">
+                                 SemanticProperties.Description="{strings:Translate Key=DashboardNavigate}">
                 <VerticalStackLayout.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnDashboardNavClicked" />
                 </VerticalStackLayout.GestureRecognizers>
                 <Ellipse Fill="#757575" WidthRequest="10" HeightRequest="10" HorizontalOptions="Center" />
-                <Label Text="Dashboard" FontSize="13" TextColor="#424242" HorizontalTextAlignment="Center" />
+                <Label Text="{strings:Translate Key=Dashboard}" FontSize="13" TextColor="#424242" HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
 
             <VerticalStackLayout Grid.Column="1" Spacing="4" HorizontalOptions="Center" Padding="8,6"
-                                 SemanticProperties.Description="Goods In Tab. Tap to navigate to Receive Delivery.">
+                                 SemanticProperties.Description="{strings:Translate Key=GoodsInNavigate}">
                 <VerticalStackLayout.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnGoodsInNavClicked" />
                 </VerticalStackLayout.GestureRecognizers>
                 <Ellipse Fill="#757575" WidthRequest="10" HeightRequest="10" HorizontalOptions="Center" />
-                <Label Text="Goods In" FontSize="13" TextColor="#424242" HorizontalTextAlignment="Center" />
+                <Label Text="{strings:Translate Key=GoodsIn}" FontSize="13" TextColor="#424242" HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
 
             <VerticalStackLayout Grid.Column="2" Spacing="4" HorizontalOptions="Center" Padding="8,6"
-                                 SemanticProperties.Description="Goods Out Tab. Tap to navigate to Issue Materials.">
+                                 SemanticProperties.Description="{strings:Translate Key=GoodsOutNavigate}">
                 <VerticalStackLayout.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnGoodsOutNavClicked" />
                 </VerticalStackLayout.GestureRecognizers>
                 <Ellipse Fill="#757575" WidthRequest="10" HeightRequest="10" HorizontalOptions="Center" />
-                <Label Text="Goods Out" FontSize="13" TextColor="#424242" HorizontalTextAlignment="Center" />
+                <Label Text="{strings:Translate Key=GoodsOut}" FontSize="13" TextColor="#424242" HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
 
             <VerticalStackLayout Grid.Column="3" Spacing="4" HorizontalOptions="Center" Padding="8,6"
-                                 SemanticProperties.Description="Inventory Tab. Selected.">
+                                 SemanticProperties.Description="{strings:Translate Key=InventorySelected}">
                 <VerticalStackLayout.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnInventoryNavClicked" />
                 </VerticalStackLayout.GestureRecognizers>
                 <Ellipse Fill="#D61B7A" WidthRequest="10" HeightRequest="10" HorizontalOptions="Center" />
-                <Label Text="Inventory" FontSize="13" FontAttributes="Bold" TextColor="#D61B7A" HorizontalTextAlignment="Center" />
+                <Label Text="{strings:Translate Key=Inventory}" FontSize="13" FontAttributes="Bold" TextColor="#D61B7A" HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
         </Grid>
     </Grid>
