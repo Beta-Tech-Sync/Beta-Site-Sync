@@ -1,6 +1,4 @@
-using System.Globalization;
 using SiteSyncTracker.Models;
-using SiteSyncTracker.Resources.Strings;
 using SiteSyncTracker.Services;
 
 namespace SiteSyncTracker.Views;
@@ -56,10 +54,7 @@ public partial class GoodsOutPage : ContentPage
             || quantity <= 0 || LocationPicker.SelectedItem is not Location location
             || StatusPicker.SelectedItem is not Status status)
         {
-            await DisplayAlertAsync(
-                TranslateExtension.Get("Validation"),
-                TranslateExtension.Get("IssueValidationMessage"),
-                "OK");
+            await DisplayAlertAsync("Validation", "Enter a manifest, positive quantity, destination, and status.", "OK");
             return;
         }
 
@@ -70,19 +65,13 @@ public partial class GoodsOutPage : ContentPage
 
             if (item is null)
             {
-                await DisplayAlertAsync(
-                    TranslateExtension.Get("NotFound"),
-                    TranslateExtension.Get("ManifestNotFoundMessage"),
-                    "OK");
+                await DisplayAlertAsync("Not found", "No inventory item matches that manifest.", "OK");
                 return;
             }
 
             if (quantity > item.QuantityReceived)
             {
-                await DisplayAlertAsync(
-                    TranslateExtension.Get("Validation"),
-                    TranslateExtension.Get("QuantityExceedsReceivedMessage"),
-                    "OK");
+                await DisplayAlertAsync("Validation", "Quantity out cannot exceed quantity received.", "OK");
                 return;
             }
 
@@ -94,18 +83,12 @@ public partial class GoodsOutPage : ContentPage
             await _inventoryService.UpdateAsync(item);
 
             ManifestEntry.Text = QuantityEntry.Text = string.Empty;
-            await DisplayAlertAsync(
-                TranslateExtension.Get("Saved"),
-                TranslateExtension.Get("IssueRecordedMessage"),
-                "OK");
+            await DisplayAlertAsync("Saved", "The material issue was recorded.", "OK");
             await NavigateToAsync(nameof(InventoryPage));
         }
         catch (Exception ex)
         {
-            await DisplayAlertAsync(
-                TranslateExtension.Get("Error"),
-                string.Format(CultureInfo.CurrentUICulture, TranslateExtension.Get("CouldNotRecordIssue"), ex.Message),
-                "OK");
+            await DisplayAlertAsync("Error", $"Could not record material issue: {ex.Message}", "OK");
         }
     }
 }

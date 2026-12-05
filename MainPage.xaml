@@ -1,9 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:strings="clr-namespace:SiteSyncTracker.Resources.Strings"
              x:Class="SiteSyncTracker.MainPage"
-             Title="{strings:Translate Key=Dashboard}"
+             Title="Dashboard"
              BackgroundColor="#F7F7F7">
 
     <Grid RowDefinitions="Auto,*,Auto" BackgroundColor="#F7F7F7">
@@ -15,7 +14,7 @@
                        FontAttributes="Bold"
                        TextColor="#1F1F1F"
                        SemanticProperties.HeadingLevel="Level1" />
-                <Label Text="{strings:Translate Key=MainLaydownYardActiveProject}"
+                <Label Text="Main Laydown Yard • Active Project"
                        FontSize="12"
                        TextColor="#666666" />
             </VerticalStackLayout>
@@ -25,10 +24,10 @@
                     BackgroundColor="#E8F5E9"
                     StrokeShape="RoundRectangle 16"
                     VerticalOptions="Center"
-                    SemanticProperties.Description="{strings:Translate Key=LocalInventoryAccessibility}">
+                    SemanticProperties.Description="Storage status: local inventory on this device">
                 <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
                     <Ellipse Fill="#2E7D32" WidthRequest="8" HeightRequest="8" VerticalOptions="Center" />
-                    <Label Text="{strings:Translate Key=LocalData}" FontSize="13" FontAttributes="Bold" TextColor="#2E7D32" VerticalOptions="Center" />
+                    <Label Text="Local data" FontSize="13" FontAttributes="Bold" TextColor="#2E7D32" VerticalOptions="Center" />
                 </HorizontalStackLayout>
             </Border>
         </Grid>
@@ -39,7 +38,7 @@
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="18,16,18,20" Spacing="20">
                 <!-- Site Overview Section -->
-                <Label Text="{strings:Translate Key=ExampleSiteOverview}"
+                <Label Text="Example Site Overview"
                        FontSize="26"
                        FontAttributes="Bold"
                        TextColor="#1F1F1F"
@@ -52,13 +51,13 @@
                             StrokeThickness="0"
                             StrokeShape="RoundRectangle 12"
                             BackgroundColor="#B7782D"
-                            SemanticProperties.Description="{strings:Translate Key=ExampleInTransitAccessibility}">
+                            SemanticProperties.Description="Example: 12 items in transit. Tap to view in inventory.">
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnStatusCardTapped" />
                         </Border.GestureRecognizers>
                         <VerticalStackLayout Spacing="4">
                             <Label Text="12" FontSize="44" FontAttributes="Bold" TextColor="White" />
-                            <Label Text="{strings:Translate Key=InTransit}" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                            <Label Text="In Transit" FontSize="16" FontAttributes="Bold" TextColor="White" />
                         </VerticalStackLayout>
                     </Border>
 
@@ -67,13 +66,13 @@
                             StrokeThickness="0"
                             StrokeShape="RoundRectangle 12"
                             BackgroundColor="#1E78B8"
-                            SemanticProperties.Description="{strings:Translate Key=ExampleDeliveredAccessibility}">
+                            SemanticProperties.Description="Example: 48 items delivered to yard. Tap to view in inventory.">
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnStatusCardTapped" />
                         </Border.GestureRecognizers>
                         <VerticalStackLayout Spacing="4">
                             <Label Text="48" FontSize="44" FontAttributes="Bold" TextColor="White" />
-                            <Label Text="{strings:Translate Key=DeliveredToYard}" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                            <Label Text="Delivered to Yard" FontSize="16" FontAttributes="Bold" TextColor="White" />
                         </VerticalStackLayout>
                     </Border>
 
@@ -82,13 +81,13 @@
                             StrokeThickness="0"
                             StrokeShape="RoundRectangle 12"
                             BackgroundColor="#E8551A"
-                            SemanticProperties.Description="{strings:Translate Key=ExampleStagedAccessibility}">
+                            SemanticProperties.Description="Example: 21 items staged on level. Tap to view in inventory.">
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnStatusCardTapped" />
                         </Border.GestureRecognizers>
                         <VerticalStackLayout Spacing="4">
                             <Label Text="21" FontSize="44" FontAttributes="Bold" TextColor="White" />
-                            <Label Text="{strings:Translate Key=StagedOnLevel}" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                            <Label Text="Staged on Level" FontSize="16" FontAttributes="Bold" TextColor="White" />
                         </VerticalStackLayout>
                     </Border>
 
@@ -97,19 +96,19 @@
                             StrokeThickness="0"
                             StrokeShape="RoundRectangle 12"
                             BackgroundColor="#1D8F4D"
-                            SemanticProperties.Description="{strings:Translate Key=ExampleInstalledAccessibility}">
+                            SemanticProperties.Description="Example: 95 items installed. Tap to view in inventory.">
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnStatusCardTapped" />
                         </Border.GestureRecognizers>
                         <VerticalStackLayout Spacing="4">
                             <Label Text="95" FontSize="44" FontAttributes="Bold" TextColor="White" />
-                            <Label Text="{strings:Translate Key=Installed}" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                            <Label Text="Installed" FontSize="16" FontAttributes="Bold" TextColor="White" />
                         </VerticalStackLayout>
                     </Border>
                 </Grid>
 
                 <!-- Quick Actions Section -->
-                <Label Text="{strings:Translate Key=QuickActions}"
+                <Label Text="Quick Actions"
                        FontSize="24"
                        FontAttributes="Bold"
                        TextColor="#1F1F1F"
@@ -117,7 +116,7 @@
                        SemanticProperties.HeadingLevel="Level2" />
 
                 <!-- Action Button 1: Goods In -->
-                <Button Text="{strings:Translate Key=GoodsInAction}"
+                <Button Text="Goods In (Receive Delivery)"
                         HeightRequest="60"
                         MinimumHeightRequest="56"
                         FontSize="18"
@@ -127,11 +126,11 @@
                         BorderWidth="0"
                         CornerRadius="12"
                         Clicked="OnGoodsInClicked"
-                        SemanticProperties.Description="{strings:Translate Key=ReceiveDeliveryForm}"
-                        SemanticProperties.Hint="{strings:Translate Key=OpenGoodsInHint}" />
+                        SemanticProperties.Description="Receive delivery form"
+                        SemanticProperties.Hint="Opens the goods in form to record incoming deliveries" />
 
                 <!-- Action Button 2: Goods Out -->
-                <Button Text="{strings:Translate Key=GoodsOutAction}"
+                <Button Text="Goods Out (Issue Materials)"
                         HeightRequest="60"
                         MinimumHeightRequest="56"
                         FontSize="18"
@@ -141,11 +140,11 @@
                         BorderWidth="0"
                         CornerRadius="12"
                         Clicked="OnGoodsOutClicked"
-                        SemanticProperties.Description="{strings:Translate Key=IssueMaterialsForm}"
-                        SemanticProperties.Hint="{strings:Translate Key=OpenGoodsOutHint}" />
+                        SemanticProperties.Description="Issue materials form"
+                        SemanticProperties.Hint="Opens the goods out form to issue site materials" />
 
                 <!-- Action Button 3: Scan Manifest / Search -->
-                <Button Text="{strings:Translate Key=SearchManifest}"
+                <Button Text="Search Manifest"
                         HeightRequest="60"
                         MinimumHeightRequest="56"
                         FontSize="18"
@@ -155,8 +154,8 @@
                         BorderWidth="0"
                         CornerRadius="12"
                         Clicked="OnInventoryClicked"
-                        SemanticProperties.Description="{strings:Translate Key=SearchInventory}"
-                        SemanticProperties.Hint="{strings:Translate Key=OpenInventorySearchHint}" />
+                        SemanticProperties.Description="Search inventory"
+                        SemanticProperties.Hint="Opens the inventory search and manifest lookup" />
 
                 <Border Padding="16,14"
                         StrokeThickness="1"
@@ -188,7 +187,7 @@
                 </Border>
 
                 <!-- Recent Activity Section -->
-                <Label Text="{strings:Translate Key=ExampleRecentActivity}"
+                <Label Text="Example Recent Activity"
                        FontSize="24"
                        FontAttributes="Bold"
                        TextColor="#1F1F1F"
@@ -200,20 +199,20 @@
                         Stroke="#DDDDDD"
                         StrokeShape="RoundRectangle 12"
                         BackgroundColor="White"
-                        SemanticProperties.Description="{strings:Translate Key=ExampleRecentActivityAccessibility}">
+                        SemanticProperties.Description="Example: Recent Activity: MAN-1042 Rebar bundles delivered to Main Laydown Yard">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnStatusCardTapped" />
                     </Border.GestureRecognizers>
                     <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
                         <Label Grid.Row="0" Text="MAN-1042 Rebar bundles" FontSize="17" FontAttributes="Bold" TextColor="#222222" />
-                        <Label Grid.Row="1" Text="{strings:Translate Key=MainLaydownYard}" FontSize="14" TextColor="#666666" Margin="0,2,0,0" />
+                        <Label Grid.Row="1" Text="Main Laydown Yard" FontSize="14" TextColor="#666666" Margin="0,2,0,0" />
                         <Border Grid.RowSpan="2" Grid.Column="1"
                                 Padding="10,4"
                                 BackgroundColor="#E3F2FD"
                                 StrokeThickness="0"
                                 StrokeShape="RoundRectangle 8"
                                 VerticalOptions="Center">
-                            <Label Text="{strings:Translate Key=Delivered}"
+                            <Label Text="Delivered"
                                    FontSize="14"
                                    FontAttributes="Bold"
                                    TextColor="#1565C0" />
@@ -233,42 +232,42 @@
 
             <!-- Tab 1: Dashboard (Active) -->
             <VerticalStackLayout Grid.Column="0" Spacing="2" Padding="2,4" MinimumHeightRequest="48"
-                                 SemanticProperties.Description="{strings:Translate Key=DashboardSelected}">
+                                 SemanticProperties.Description="Dashboard Tab. Selected.">
                 <VerticalStackLayout.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnDashboardNavClicked" />
                 </VerticalStackLayout.GestureRecognizers>
                 <Ellipse Fill="#D61B7A" WidthRequest="6" HeightRequest="6" HorizontalOptions="Center" />
-                <Label Text="{strings:Translate Key=Dashboard}" FontSize="13" FontAttributes="Bold" TextColor="#D61B7A" HorizontalTextAlignment="Center" />
+                <Label Text="Dashboard" FontSize="13" FontAttributes="Bold" TextColor="#D61B7A" HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
 
             <!-- Tab 2: Goods In -->
             <VerticalStackLayout Grid.Column="1" Spacing="2" Padding="2,4" MinimumHeightRequest="48"
-                                 SemanticProperties.Description="{strings:Translate Key=GoodsInNavigate}">
+                                 SemanticProperties.Description="Goods In Tab. Tap to navigate to Receive Delivery.">
                 <VerticalStackLayout.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnGoodsInClicked" />
                 </VerticalStackLayout.GestureRecognizers>
                 <Ellipse Fill="#757575" WidthRequest="6" HeightRequest="6" HorizontalOptions="Center" />
-                <Label Text="{strings:Translate Key=GoodsIn}" FontSize="13" TextColor="#424242" HorizontalTextAlignment="Center" />
+                <Label Text="Goods In" FontSize="13" TextColor="#424242" HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
 
             <!-- Tab 3: Goods Out -->
             <VerticalStackLayout Grid.Column="2" Spacing="2" Padding="2,4" MinimumHeightRequest="48"
-                                 SemanticProperties.Description="{strings:Translate Key=GoodsOutNavigate}">
+                                 SemanticProperties.Description="Goods Out Tab. Tap to navigate to Issue Materials.">
                 <VerticalStackLayout.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnGoodsOutClicked" />
                 </VerticalStackLayout.GestureRecognizers>
                 <Ellipse Fill="#757575" WidthRequest="6" HeightRequest="6" HorizontalOptions="Center" />
-                <Label Text="{strings:Translate Key=GoodsOut}" FontSize="13" TextColor="#424242" HorizontalTextAlignment="Center" />
+                <Label Text="Goods Out" FontSize="13" TextColor="#424242" HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
 
             <!-- Tab 4: Inventory -->
             <VerticalStackLayout Grid.Column="3" Spacing="2" Padding="2,4" MinimumHeightRequest="48"
-                                 SemanticProperties.Description="{strings:Translate Key=InventoryNavigate}">
+                                 SemanticProperties.Description="Inventory Tab. Tap to navigate to Inventory search.">
                 <VerticalStackLayout.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnInventoryClicked" />
                 </VerticalStackLayout.GestureRecognizers>
                 <Ellipse Fill="#757575" WidthRequest="6" HeightRequest="6" HorizontalOptions="Center" />
-                <Label Text="{strings:Translate Key=Inventory}" FontSize="13" TextColor="#424242" HorizontalTextAlignment="Center" />
+                <Label Text="Inventory" FontSize="13" TextColor="#424242" HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
         </Grid>
     </Grid>

@@ -2,10 +2,6 @@
 
 ## 2.0.5
 
-### Localization
-- Automatically follow the device language for the English and Spanish MAUI interface, with English fallback for unsupported locales.
-- Localize navigation, inventory forms, accessibility labels, status/location names, and the embedded stock workspace without translating stored inventory values.
-
 ### Android release preparation
 - Set the app version to 2.0.5 / build 10 and target Android 15 (API 35).
 - Preserve Android API 24+ support and apply safe-area insets to MAUI pages for edge-to-edge system bars.

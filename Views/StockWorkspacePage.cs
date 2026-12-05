@@ -1,5 +1,4 @@
 using System.Text.Json;
-using SiteSyncTracker.Resources.Strings;
 using SiteSyncTracker.Services;
 using SiteSyncTracker.Workspace;
 #if ANDROID
@@ -18,7 +17,7 @@ public sealed class StockWorkspacePage : ContentPage
 #endif
     public StockWorkspacePage()
     {
-        Title=TranslateExtension.Get("WorkspaceTitle");
+        Title="Stock & deliveries";
         var service=IPlatformApplication.Current!.Services.GetRequiredService<InventoryService>();
         _store=new WorkspaceStore(service);
         _web=new HybridWebView {HybridRoot="InventoryUi",DefaultFile="maui.html"};
@@ -42,7 +41,7 @@ public sealed class StockWorkspacePage : ContentPage
                 "export"=>await ExportAsync(root.GetProperty("payload")),
                 "scan"=>await ScanAsync(),
                 "nfc"=>await NfcAsync(),
-                _=>throw new ArgumentException(TranslateExtension.Get("UnsupportedDeviceAction"))
+                _=>throw new ArgumentException("Unsupported device action.")
             };
             await ReplyAsync(new {id,value=result});
         }
@@ -53,39 +52,39 @@ public sealed class StockWorkspacePage : ContentPage
     private static async Task<Coordinates> LocationAsync()
     {
         var location=await Geolocation.Default.GetLocationAsync(new GeolocationRequest(GeolocationAccuracy.High,TimeSpan.FromSeconds(20)))
-            ??throw new InvalidOperationException(TranslateExtension.Get("LocationUnavailable"));
+            ??throw new InvalidOperationException("Location unavailable; enter the site manually.");
         return new Coordinates {Latitude=location.Latitude,Longitude=location.Longitude,Accuracy=location.Accuracy??0};
     }
     private static async Task<string?> ImportAsync()
     {
-        var file=await FilePicker.Default.PickAsync(new PickOptions {PickerTitle=TranslateExtension.Get("ChooseSiteSyncCsvOrJson")});
+        var file=await FilePicker.Default.PickAsync(new PickOptions {PickerTitle="Choose SiteSync CSV or JSON"});
         if(file is null)return null;
         await using var stream=await file.OpenReadAsync();
         using var memory=new MemoryStream();
         var buffer=new byte[8192];int read;
-        while((read=await stream.ReadAsync(buffer))>0){if(memory.Length+read>20_000_000)throw new ArgumentException(TranslateExtension.Get("FileExceeds20Mb"));await memory.WriteAsync(buffer.AsMemory(0,read));}
+        while((read=await stream.ReadAsync(buffer))>0){if(memory.Length+read>20_000_000)throw new ArgumentException("File exceeds 20 MB.");await memory.WriteAsync(buffer.AsMemory(0,read));}
         return System.Text.Encoding.UTF8.GetString(memory.ToArray());
     }
     private static async Task<bool> ExportAsync(JsonElement request)
     {
         var name=Path.GetFileName(request.GetProperty("name").GetString()!);
-        if(!name.EndsWith(".json")&&!name.EndsWith(".csv")&&!name.EndsWith(".html"))throw new ArgumentException(TranslateExtension.Get("UnsupportedExportType"));
+        if(!name.EndsWith(".json")&&!name.EndsWith(".csv")&&!name.EndsWith(".html"))throw new ArgumentException("Unsupported export type.");
         var contents=request.GetProperty("contents").GetString()!;
-        if(contents.Length>20_000_000)throw new ArgumentException(TranslateExtension.Get("ExportExceeds20Mb"));
+        if(contents.Length>20_000_000)throw new ArgumentException("Export exceeds 20 MB.");
         var directory=Path.Combine(FileSystem.CacheDirectory,"stock-exports");Directory.CreateDirectory(directory);
         var path=Path.Combine(directory,name);await File.WriteAllTextAsync(path,contents);
-        await Share.Default.RequestAsync(new ShareFileRequest {Title=TranslateExtension.Get("SaveOrShareSiteSyncFile"),File=new ShareFile(path,request.GetProperty("type").GetString())});
+        await Share.Default.RequestAsync(new ShareFileRequest {Title="Save or share SiteSync file",File=new ShareFile(path,request.GetProperty("type").GetString())});
         return true;
     }
     private async Task<string> ScanAsync()
     {
 #if ANDROID
-        if(await Permissions.RequestAsync<Permissions.Camera>()!=PermissionStatus.Granted)throw new InvalidOperationException(TranslateExtension.Get("CameraPermissionNotGranted"));
+        if(await Permissions.RequestAsync<Permissions.Camera>()!=PermissionStatus.Granted)throw new InvalidOperationException("Camera permission was not granted. Enter the code instead.");
         var page=new BarcodeScanPage();
         await Navigation.PushModalAsync(new NavigationPage(page));
         return await page.Result;
 #else
-        return await DisplayPromptAsync(TranslateExtension.Get("ScanQrBarcode"),TranslateExtension.Get("UseUsbBluetoothReader"),TranslateExtension.Get("UseCode"),TranslateExtension.Get("Cancel"))
+        return await DisplayPromptAsync("Scan item","Use your USB/Bluetooth reader or enter the QR/barcode value.","Use code","Cancel")
             ??throw new OperationCanceledException("Scan cancelled.");
 #endif
     }
@@ -93,7 +92,7 @@ public sealed class StockWorkspacePage : ContentPage
     {
 #if ANDROID
         _nfc=NfcAdapter.GetDefaultAdapter(Android.App.Application.Context);
-        if(_nfc is null||!_nfc.IsEnabled)throw new InvalidOperationException(TranslateExtension.Get("NfcUnavailable"));
+        if(_nfc is null||!_nfc.IsEnabled)throw new InvalidOperationException("NFC is unavailable or switched off on this device.");
         var completion=new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
         _reader=new NfcReader(completion);
         _nfc.EnableReaderMode(Platform.CurrentActivity!,_reader,
@@ -101,7 +100,7 @@ public sealed class StockWorkspacePage : ContentPage
         try{return await completion.Task.WaitAsync(TimeSpan.FromSeconds(30));}
         finally{_nfc.DisableReaderMode(Platform.CurrentActivity!);_reader.Dispose();_reader=null;}
 #else
-        throw new InvalidOperationException(TranslateExtension.Get("ExternalNfcReaderWindows"));
+        throw new InvalidOperationException("Use an external NFC/RFID reader in keyboard mode on Windows.");
 #endif
     }
     protected override void OnDisappearing()
