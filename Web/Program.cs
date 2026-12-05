@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.Rewrite;
 using Microsoft.EntityFrameworkCore;
 using SiteSyncTracker.Data;
 using SiteSyncTracker.Models;
@@ -33,6 +34,11 @@ builder.Services
 builder.Services.AddAuthorizationBuilder()
     .AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
 builder.Services.AddSingleton(TimeProvider.System);
+if (!string.IsNullOrWhiteSpace(builder.Configuration["SiteSync:BackupContainer"]))
+{
+    builder.Services.AddHttpClient<SqliteBackupService>();
+    builder.Services.AddHostedService(services => services.GetRequiredService<SqliteBackupService>());
+}
 builder.Services.AddProblemDetails();
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
@@ -54,6 +60,10 @@ app.UseForwardedHeaders();
 if (!builder.Configuration.GetValue<bool>("DisableHttpsRedirection"))
 {
     app.UseHttpsRedirection();
+}
+if (builder.Configuration.GetValue<bool>("SiteSync:OpenWorkspaceAtRoot"))
+{
+    app.UseRewriter(new RewriteOptions().AddRedirect("^$", "/workspace/index.html"));
 }
 app.UseDefaultFiles();
 app.UseStaticFiles();
